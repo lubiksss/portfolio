@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>조재덕 — Portfolio</title>
-  <meta name="description" content="조재덕 — MLOps 피처 스토어·데이터 파이프라인 엔지니어. 이력 및 담당 시스템.">
+  <meta name="description" content="조재덕 — 피처 스토어·데이터 파이프라인 엔지니어. 이력, 문제 해결 사례, 에이전트 활용.">
   <meta name="keywords" content="조재덕, MLOps, 피처 스토어, 데이터 파이프라인, Feature Store, 이력서">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -19,17 +19,39 @@
   <!-- Projects section - system detail tables -->
   <style type="text/css">
     /* 소셜 아이콘이 1개만 남아 템플릿의 192px 고정폭이 모바일에서 어긋난다 */
-    #header .social-box { width: auto; }
+    #header .social-box { width: auto; display: inline-block; vertical-align: top; }
     #content a.ext { color: #1a0dab; text-decoration: underline;
       -webkit-transition: none; -moz-transition: none; -o-transition: none; transition: none; }
     #content a.ext:hover { color: #1a0dab !important; text-decoration: underline; }
     .sys-detail h3 { margin-bottom: 12px; }
     .sys-detail p { line-height: 1.7; }
     .sys-detail table { width: 100%; font-size: 13px; border-collapse: collapse; }
-    .sys-detail .table-scroll { overflow-x: auto; margin-bottom: 24px; }
-    .sys-detail .sys-spec { max-width: 680px; margin-bottom: 20px; }
+    /* 표 정책: 모든 표는 본문 폭을 꽉 채운다. 2열 요약 표는 줄바꿈, 다열 모듈 표는
+       좁은 화면에서 표 안에서만 가로 스크롤하고 가장자리 그림자로 더 있음을 알린다 */
+    .sys-detail .table-scroll { overflow-x: auto; margin-bottom: 24px;
+      background:
+        linear-gradient(to right, #fff 30%, rgba(255,255,255,0)) left center / 36px 100% no-repeat local,
+        linear-gradient(to left, #fff 30%, rgba(255,255,255,0)) right center / 36px 100% no-repeat local,
+        linear-gradient(to right, rgba(0,0,0,.14), rgba(0,0,0,0)) left center / 12px 100% no-repeat scroll,
+        linear-gradient(to left, rgba(0,0,0,.14), rgba(0,0,0,0)) right center / 12px 100% no-repeat scroll; }
+    .sys-detail .sys-spec { margin-bottom: 20px; }
+    /* 구조도: 좁은 화면에서는 표처럼 안에서 가로 스크롤 */
+    .sys-diagram svg { display: block; width: 100%; min-width: 720px; height: auto; }
+    .sys-diagram svg text { font-family: 'Open Sans', sans-serif; font-size: 14px; fill: #424242; text-anchor: middle; }
+    .sys-diagram svg .bx rect { fill: #fafafa; stroke: #e0e0e0; }
+    .sys-diagram svg .ln path { fill: none; stroke: #9e9e9e; marker-end: url(#ah); }
+    .sys-diagram svg .ln path.bi { marker-start: url(#ah); }
+    .sys-diagram svg .ln path.nj { marker-end: none; }
+    .sys-diagram svg .bx .sys rect { fill: #fff; stroke: #757575; }
+    .sys-diagram svg .bx .sys text { font-weight: 600; }
+    .sys-diagram svg.v2 .ln path { marker-end: url(#ah2); }
+    .sys-diagram svg.v2 .ln path.bi { marker-start: url(#ah2); }
+    .sys-diagram svg.v2 .ln path.nj { marker-end: none; }
+    /* 표 안 불릿 */
+    .sys-detail .sys-spec td ul { margin: 0; padding: 0; }
+
     .sys-detail .sys-spec th, .sys-detail .sys-spec td { border: 1px solid #e0e0e0;
-      padding: 7px 12px; vertical-align: top; text-align: left; }
+      padding: 8px 10px; vertical-align: top; text-align: left; line-height: 1.5; }
     .sys-detail .sys-spec th { width: 104px; background: #fafafa;
       font-weight: 600; color: #616161; white-space: nowrap; }
     .sys-detail .sys-mod { min-width: 760px; }
@@ -38,7 +60,35 @@
     .sys-detail .sys-mod thead th { background: #fafafa;
       font-weight: 600; color: #616161; white-space: nowrap; }
     .sys-detail .sys-mod td:first-child { font-weight: 600; white-space: nowrap; }
+    /* 탭 전환 시 스크롤바 유무로 폭이 흔들리지 않도록 스크롤바를 숨긴다 (스크롤은 유지) */
+    html, body { scrollbar-width: none; -ms-overflow-style: none; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+    /* 탭: 이력 / 문제 해결 */
+    #tabs { border-bottom: 1px solid #E0E0E0; padding: 0 15px; }
+    #tabs a { display: inline-block; padding: 14px 4px 11px; margin-right: 24px;
+      font-size: 15px; font-weight: 400; color: #BDBDBD; border-bottom: 3px solid transparent;
+      -webkit-transition: none; -moz-transition: none; -o-transition: none; transition: none; }
+    #tabs a, #tabs a:hover, #tabs a:focus, #tabs a:active { text-decoration: none; outline: 0; }
+    #tabs a:hover, #tabs a:focus { color: #757575 !important; }
+    #tabs a.active { color: #424242 !important; border-bottom-color: #757575; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    #content > .tab-panel > .cv-section:first-child { border-top: 0; }
+    /* 탭 안의 하위 탭 */
+    .subtabs { border-bottom: 1px solid #E0E0E0; margin-bottom: 20px; }
+    .subtabs a { display: inline-block; padding: 2px 2px 8px; margin-right: 20px; margin-bottom: -1px;
+      font-size: 14px; color: #BDBDBD; border-bottom: 2px solid transparent;
+      -webkit-transition: none; -moz-transition: none; -o-transition: none; transition: none; }
+    .subtabs a, .subtabs a:hover, .subtabs a:focus, .subtabs a:active { text-decoration: none; outline: 0; }
+    .subtabs a:hover, .subtabs a:focus { color: #757575 !important; }
+    .subtabs a.active { color: #424242 !important; border-bottom-color: #757575; }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+    .tab-empty { color: #BDBDBD; font-weight: 300; margin: 0; }
     @media print {
+      /* 인쇄는 항상 이력 탭만 */
+      #tabs, #panel-cases, #panel-agent { display: none !important; }
+      #panel-resume { display: block !important; }
       .sys-detail .table-scroll { overflow: visible; }
       .sys-detail .sys-mod { min-width: 0; font-size: 10px; }
     }
@@ -93,7 +143,14 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
       <!-- .header-classic -->
     </div>
     <!-- #header -->
+    <div id="tabs" role="tablist">
+      <a href="#resume" role="tab" data-tab="resume" aria-controls="panel-resume" aria-selected="true" class="active">Resume</a>
+      <a href="#cases" role="tab" data-tab="cases" aria-controls="panel-cases" aria-selected="false">Problem Solving</a>
+      <a href="#agent" role="tab" data-tab="agent" aria-controls="panel-agent" aria-selected="false">Agent Usage</a>
+    </div>
+    <!-- #tabs -->
     <div id="content">
+      <div class="tab-panel active" id="panel-resume" role="tabpanel">
       <!-- <div class="content cv-section">
         <div class="col-md-2">
           <h2>Introduction</h2>
@@ -117,14 +174,15 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
 
           </div> -->
           <div class="cv-item">
-            <h3>삼성전자 메모리사업부</h3>
-            <h4>2019.08 - 2020.12
+            <h3>카카오 광고추천플랫폼트라이브</h3>
+            <h4>2021.11 - 현재
             </h4>
             <!-- <br /> -->
             <ul>
-              <li>반도체 소자 성능과 공정 아이템 간의 상관관계 분석, 전자물리에 기반한 공정 아이템 개발</li>
-              <li>각 공장의 테이블을 자동으로 정리하는 시스템 구현 (python, pandas)</li>
-<!--               <li>제품의 품질, 신뢰성을 예측하는 모델 설계 (python, pytorch)</li> -->
+              <li>광고 경매의 반응률(pctr) 예측을 뒷받침하는 MLOps 피처 스토어·데이터 파이프라인 개발·운영</li>
+              <li>피처 스토어(<a class="ext" href="https://lubiksss.github.io/feature-store-console/" target="_blank" rel="noopener noreferrer">어드민 데모</a>), 스트림 엔리처, 지표 파이프라인, 자동입찰 집계 파이프라인 등 주요 4개 시스템 설계·구현</li>
+              <li>최대 100k/s · 500MB/s 스트림, 하루 30억 row · 10TB 규모 반응 로그 처리</li>
+              <li>데이터베이스 관리 방법 관련 특허 출원 1건 (2026)</li>
             </ul>
           </div>
 
@@ -147,15 +205,14 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
             </ul>
           </div>
           <div class="cv-item">
-            <h3>카카오 광고추천플랫폼트라이브</h3>
-            <h4>2021.11 - 현재
+            <h3>삼성전자 메모리사업부</h3>
+            <h4>2019.08 - 2020.12
             </h4>
             <!-- <br /> -->
             <ul>
-              <li>광고 경매의 반응률(pctr) 예측을 뒷받침하는 MLOps 피처 스토어·데이터 파이프라인 개발·운영</li>
-              <li>피처 스토어(<a class="ext" href="https://lubiksss.github.io/feature-store-console/" target="_blank" rel="noopener noreferrer">어드민 데모</a>), 스트림 엔리처, 지표 파이프라인, 자동입찰 집계 파이프라인 등 주요 4개 시스템 설계·구현</li>
-              <li>최대 100k/s · 500MB/s 스트림, 하루 30억 row · 10TB 규모 반응 로그 처리</li>
-              <li>데이터베이스 관리 방법 관련 특허 출원 1건 (2026)</li>
+              <li>반도체 소자 성능과 공정 아이템 간의 상관관계 분석, 전자물리에 기반한 공정 아이템 개발</li>
+              <li>각 공장의 테이블을 자동으로 정리하는 시스템 구현 (python, pandas)</li>
+<!--               <li>제품의 품질, 신뢰성을 예측하는 모델 설계 (python, pytorch)</li> -->
             </ul>
           </div>
         </div>
@@ -208,7 +265,7 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
                   </tr>
                   <tr>
                     <td>스트림 러너</td>
-                    <td>Kafka 이벤트의 윈도우 어그리게이션로 실시간 피처 생성</td>
+                    <td>Kafka 이벤트의 윈도우 어그리게이션으로 실시간 피처 생성</td>
                     <td>Kafka ~100k/s, 500MB/s, 기존 집계 상태</td>
                     <td>Kotlin</td>
                     <td>JSONPath 파싱, 네이티브 윈도우 어그리게이션, 키 샤딩</td>
@@ -336,9 +393,9 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
                     <td>BI 서버</td>
                     <td>컨피그 기반 지표 수식 정의·조회 제공</td>
                     <td>Druid 데이터 소스</td>
-                    <td>JavaScript, 터닐로</td>
+                    <td>JavaScript, Turnilo</td>
                     <td>컨피그 기반 수식, 로깅</td>
-                    <td>터닐로 대시보드</td>
+                    <td>Turnilo 대시보드</td>
                   </tr>
                 </tbody>
               </table>
@@ -448,6 +505,226 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
         </div>
       </div>
       <!-- .content - projects -->
+      </div>
+      <!-- #panel-resume -->
+      <div class="tab-panel" id="panel-cases" role="tabpanel">
+        <div class="content cv-section">
+          <div class="col-md-2">
+            <h2>Problem Solving</h2>
+          </div>
+          <div class="col-md-10 sys-detail">
+            <div class="subtabs" role="tablist">
+              <a href="#cases/v1" role="tab" data-sub="v1" aria-controls="sub-v1" aria-selected="true" class="active">피처 스토어 v1</a>
+              <a href="#cases/v2" role="tab" data-sub="v2" aria-controls="sub-v2" aria-selected="false">피처 스토어 v2</a>
+            </div>
+            <div class="sub-panel active" id="sub-v1" role="tabpanel">
+            <div class="cv-item">
+              <ul>
+                <li>팀마다 크론잡으로 문서 저장소에 적재하던 애드혹한 유저 피처 시스템을, 요청 API·공통 적재 파이프라인·이력 메타를 갖춘 피처 스토어 플랫폼으로 전환 (2023–2024)</li>
+              </ul>
+              <div class="table-scroll">
+                <table class="sys-mod">
+                  <thead>
+                    <tr>
+                      <th>항목</th><th>기존: 애드혹 시스템</th><th>전환: 플랫폼</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>적재 방식</td>
+                      <td>크론잡 스케줄 적재, 실시간 업데이트 불가</td>
+                      <td>적재 요청 API, 공통 디프 파이프라인으로 변경분만 반영</td>
+                    </tr>
+                    <tr>
+                      <td>인터페이스</td>
+                      <td>피처 테이블마다 제각각인 적재·조회</td>
+                      <td>모든 피처를 한 저장소에 모아 동일한 인터페이스로 제공</td>
+                    </tr>
+                    <tr>
+                      <td>데이터 포맷</td>
+                      <td>유저 단위 문서, 문서 전체 리드/라이트</td>
+                      <td>Redis 해시, 피처 단위 리드/라이트</td>
+                    </tr>
+                    <tr>
+                      <td>이력 추적</td>
+                      <td>잡 히스토리를 스케줄러 UI에 의존</td>
+                      <td>적재 히스토리 메타 API 제공</td>
+                    </tr>
+                    <tr>
+                      <td>DB 운영</td>
+                      <td>문서 저장소 직접 운영, 수동 대응 부담</td>
+                      <td>Redis 서비스로 이전, DB 운영 부담 제거</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-scroll sys-diagram">
+                <svg viewBox="0 0 980 340" role="img" aria-label="피처 스토어 구조: 피처 잡과 스트림 원천에서 배치 러너·스트림 러너, Kafka, KV 싱커를 거쳐 핫·콜드 스토리지에 적재되고 피처 서버가 추론기와 학습 데이터 생성기에 서빙. 컨트롤 플레인이 두 러너와 메타 DB를 조율"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9e9e9e"/></marker></defs><g class="ln"><path d="M110,100 H150"/><path d="M200,80 V30 H310"/><path d="M200,120 V170 H310"/><path d="M365,50 V80"/><path class="bi" d="M365,120 V150"/><path class="bi" d="M365,190 V220"/><path class="bi" d="M365,260 V290"/><path d="M110,240 H310"/><path d="M420,240 H455 V30 H490"/><path class="nj" d="M420,100 H455"/><path class="bi" d="M420,170 H470 V310 H490"/><path d="M545,50 V80"/><path d="M545,120 V150"/><path d="M600,190 H660"/><path d="M760,190 H795 V130 H830"/><path d="M760,190 H795 V250 H830"/></g><g class="bx"><g><rect x="10" y="80" width="100" height="40" rx="3"/><text x="60.0" y="105">피처 원천</text></g><g><rect x="10" y="220" width="100" height="40" rx="3"/><text x="60.0" y="245">스트림 원천</text></g><g><rect x="150" y="80" width="100" height="40" rx="3"/><text x="200.0" y="105">피처 잡</text></g><g><rect x="310" y="10" width="110" height="40" rx="3"/><text x="365.0" y="35">배치 스냅샷</text></g><g class="sys"><rect x="310" y="80" width="110" height="40" rx="3"/><text x="365.0" y="105">배치 러너</text></g><g class="sys"><rect x="310" y="150" width="110" height="40" rx="3"/><text x="365.0" y="175">컨트롤 플레인</text></g><g class="sys"><rect x="310" y="220" width="110" height="40" rx="3"/><text x="365.0" y="245">스트림 러너</text></g><g><rect x="310" y="290" width="110" height="40" rx="3"/><text x="365.0" y="315">윈도우 DB</text></g><g><rect x="490" y="10" width="110" height="40" rx="3"/><text x="545.0" y="35">Kafka</text></g><g class="sys"><rect x="490" y="80" width="110" height="40" rx="3"/><text x="545.0" y="105">KV 싱커</text></g><g><rect x="490" y="150" width="110" height="40" rx="3"/><text x="545.0" y="175">핫 스토리지</text></g><g><rect x="490" y="190" width="110" height="40" rx="3"/><text x="545.0" y="215">콜드 스토리지</text></g><g><rect x="490" y="290" width="110" height="40" rx="3"/><text x="545.0" y="315">메타 DB</text></g><g class="sys"><rect x="660" y="170" width="100" height="40" rx="3"/><text x="710.0" y="195">피처 서버</text></g><g><rect x="830" y="110" width="140" height="40" rx="3"/><text x="900.0" y="135">추론기</text></g><g><rect x="830" y="230" width="140" height="40" rx="3"/><text x="900.0" y="255">학습 데이터 생성기</text></g></g></svg>
+              </div>
+            </div>
+            <div class="cv-item">
+              <h3>1. 추론·학습 저장소 분리</h3>
+              <table class="sys-spec">
+                <tr><th>문제</th><td><ul><li>추론 서버와 학습기가 같은 피처 저장소를 조회, 요구 트래픽 get 최대 500k/s · set 80k/s · 저장공간 600GB</li><li>추론은 p99 10ms 이내 요구, 학습은 지연 요구 없음</li></ul></td></tr>
+                <tr><th>기존 방식</th><td><ul><li>저장소 하나로 두 트래픽을 모두 수용</li><li>대용량 KV 저장소 단독: 용량은 충족하나 추론 지연 요구 미달</li><li>Redis Cluster 단독: 지연은 충족하나 두 트래픽을 함께 받기에는 부하 여유 부족</li></ul></td></tr>
+                <tr><th>해결</th><td><ul><li>지연 요구가 다른 두 트래픽을 저장소 단위로 분리</li><li>추론은 핫 스토리지(Redis Cluster), 학습은 콜드 스토리지(대용량 KV 저장소)에서 조회</li><li>KV 싱커가 두 저장소에 동일하게 적재</li></ul></td></tr>
+                <tr><th>트레이드오프</th><td><ul><li>두 저장소 간 정합성 모니터링 필요</li><li>두 저장소에 동일한 조회 인터페이스 유지</li></ul></td></tr>
+              </table>
+            </div>
+            <div class="cv-item">
+              <h3>2. Kafka 프로듀싱 스로틀링</h3>
+              <table class="sys-spec">
+                <tr><th>문제</th><td><ul><li>배치 러너가 피처 변경분을 Kafka로 발행, 피처 전부를 제한 없이 발행하면 유입 1M/s 이상</li><li>토픽당 처리량 상한 200k/s</li></ul></td></tr>
+                <tr><th>기존 방식</th><td><ul><li>Spark의 DataFrame 레벨 Kafka 커넥터로 발행</li><li>커넥터에 속도 제어 옵션이 없어 익스큐터 전체가 최대 속도로 발행</li></ul></td></tr>
+                <tr><th>해결</th><td><ul><li>RDD 레벨 API로 내려가 프로듀서를 직접 다루며 초당 발행량 제한</li><li>동시 적재 피처 수 n에 상한을 나눠 배분(피처당 200k/n/s), 12개 동시 적재로 운영</li></ul></td></tr>
+                <tr><th>트레이드오프</th><td><ul><li>n이 크면 피처 하나의 적재 지연, 작으면 대기 잡 증가</li><li>커넥터 대비 코드 복잡도 상승</li></ul></td></tr>
+              </table>
+            </div>
+            <div class="cv-item">
+              <h3>3. expire 중복 제거</h3>
+              <table class="sys-spec">
+                <tr><th>문제</th><td><ul><li>Redis 해시는 키(유저) 하나에 피처 여러 개를 필드로 저장, 만료(TTL)는 필드가 아닌 키 단위로만 설정 가능</li><li>값이 바뀌지 않은 피처도 만료를 막으려면 주기마다 expire로 TTL 연장 필요</li></ul></td></tr>
+                <tr><th>기존 방식</th><td><ul><li>피처별 적재 잡이 각자 키마다 expire 발행</li><li>피처 수십 종이 같은 키에 중복 발행, Redis 부하 증가</li></ul></td></tr>
+                <tr><th>해결</th><td><ul><li>모든 피처의 명령이 모이는 KV 싱커에서 expire를 보낸 키를 로컬 캐시에 기록</li><li>이미 보낸 키의 expire는 생략</li><li>같은 키가 같은 파드로 들어오도록 파티션을 지정해 발행, 파티션 순으로 정렬해 큰 배치로 전송</li></ul></td></tr>
+                <tr><th>트레이드오프</th><td><ul><li>캐시를 오래 유지할수록 Redis 부하 감소, 짧을수록 TTL 갱신 정확, 1시간 주기로 초기화</li><li>캐시가 파드 로컬이라 같은 키가 같은 파드로 들어와야 효과</li></ul></td></tr>
+              </table>
+            </div>
+            </div>
+            <!-- #sub-v1 -->
+            <div class="sub-panel" id="sub-v2" role="tabpanel">
+            <div class="cv-item">
+              <ul>
+                <li>v1 운영에서 드러난 도메인 모델의 한계를 풀기 위해, 저장·적재·읽기의 단위를 분리하고 Kafka·싱커 경로를 걷어내는 피처 스토어 재설계 (설계 단계)</li>
+              </ul>
+              <div class="table-scroll">
+                <table class="sys-mod">
+                  <thead>
+                    <tr>
+                      <th>항목</th><th>기존: v1</th><th>재설계: v2</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>저장 단위</td>
+                      <td>엔티티당 Redis 해시, 피처가 필드</td>
+                      <td>(엔티티 값, 피처, 버전)마다 키 하나</td>
+                    </tr>
+                    <tr>
+                      <td>만료</td>
+                      <td>엔티티 키 단위, 피처 전부가 수명 하나 공유</td>
+                      <td>키 단위, 피처마다 따로 만료</td>
+                    </tr>
+                    <tr>
+                      <td>정의 단위</td>
+                      <td>소스 하나에 피처 하나</td>
+                      <td>피처 뷰: 함께 적재되는 피처 묶음</td>
+                    </tr>
+                    <tr>
+                      <td>버전</td>
+                      <td>피처 이름에 버전, 버전마다 소스 등록</td>
+                      <td>뷰가 버전 보유, 적재가 끝난 버전만 서빙</td>
+                    </tr>
+                    <tr>
+                      <td>쓰기 경로</td>
+                      <td>Kafka → KV 싱커 → 스토리지</td>
+                      <td>러너가 스토리지에 직접 쓰기</td>
+                    </tr>
+                    <tr>
+                      <td>서빙</td>
+                      <td>메타 미연동, 엔티티 키로 해시 통째 조회</td>
+                      <td>메타 캐시, 요청한 피처의 키만 조회</td>
+                    </tr>
+                    <tr>
+                      <td>상태 관리</td>
+                      <td>소스마다 상태머신, 삭제 잡으로 값 정리</td>
+                      <td>상태 없음, 내린 피처는 만료로 소멸</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-scroll sys-diagram">
+                <svg class="v2" viewBox="0 0 980 340" role="img" aria-label="피처 스토어 v2 구조: v1과 같은 배치에서 Kafka와 KV 싱커가 빠지고 배치 러너·스트림 러너가 핫·콜드 스토리지에 직접 쓰며, 피처 서버가 메타를 읽음"><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9e9e9e"/></marker></defs><g class="ln"><path d="M110,100 H150"/><path d="M200,80 V30 H310"/><path d="M200,120 V170 H310"/><path d="M365,50 V80"/><path class="bi" d="M365,120 V150"/><path class="bi" d="M365,190 V220"/><path class="bi" d="M365,260 V290"/><path d="M110,240 H310"/><path d="M420,100 H545 V150"/><path class="nj" d="M420,240 H455 V100"/><path class="bi" d="M420,170 H470 V310 H490"/><path d="M600,310 H710 V210"/><path d="M600,190 H660"/><path d="M760,190 H795 V130 H830"/><path d="M760,190 H795 V250 H830"/></g><g class="bx"><g><rect x="10" y="80" width="100" height="40" rx="3"/><text x="60" y="105">피처 원천</text></g><g><rect x="10" y="220" width="100" height="40" rx="3"/><text x="60" y="245">스트림 원천</text></g><g><rect x="150" y="80" width="100" height="40" rx="3"/><text x="200" y="105">피처 잡</text></g><g><rect x="310" y="10" width="110" height="40" rx="3"/><text x="365" y="35">배치 스냅샷</text></g><g class="sys"><rect x="310" y="80" width="110" height="40" rx="3"/><text x="365" y="105">배치 러너</text></g><g class="sys"><rect x="310" y="150" width="110" height="40" rx="3"/><text x="365" y="175">컨트롤 플레인</text></g><g class="sys"><rect x="310" y="220" width="110" height="40" rx="3"/><text x="365" y="245">스트림 러너</text></g><g><rect x="310" y="290" width="110" height="40" rx="3"/><text x="365" y="315">윈도우 DB</text></g><g><rect x="490" y="150" width="110" height="40" rx="3"/><text x="545" y="175">핫 스토리지</text></g><g><rect x="490" y="190" width="110" height="40" rx="3"/><text x="545" y="215">콜드 스토리지</text></g><g><rect x="490" y="290" width="110" height="40" rx="3"/><text x="545" y="315">메타 DB</text></g><g class="sys"><rect x="660" y="170" width="100" height="40" rx="3"/><text x="710" y="195">피처 서버</text></g><g><rect x="830" y="110" width="140" height="40" rx="3"/><text x="900" y="135">추론기</text></g><g><rect x="830" y="230" width="140" height="40" rx="3"/><text x="900" y="255">학습 데이터 생성기</text></g></g></svg>
+              </div>
+            </div>
+            <div class="cv-item">
+              <h3>1. 피처 단위 키 저장</h3>
+              <table class="sys-spec">
+                <tr><th>문제</th><td><ul><li>엔티티 하나의 Redis 해시를 피처들이 필드로 나눠 쓰는 구조, 만료는 키 단위라 피처 전부가 수명 하나 공유</li><li>내린 피처의 필드도 다른 피처가 갱신될 때마다 만료가 연장되어 잔존</li></ul></td></tr>
+                <tr><th>기존 방식</th><td><ul><li>피처마다 같은 키에 보내는 expire를 걸러내려고 Kafka·KV 싱커 경로 유지 (v1의 2–3번)</li><li>내린 피처를 지우는 삭제 잡과 그 과정을 추적하는 상태머신 운영</li><li>정의를 고치려면 값을 먼저 지워야 해 서빙 중단</li></ul></td></tr>
+                <tr><th>해결</th><td><ul><li>해시를 풀어 피처마다 키 하나, 값과 만료를 함께 기록</li><li>피처 간에 합칠 명령이 없어 Kafka·싱커 제거, 러너가 스토리지에 직접 쓰기</li><li>내린 피처는 만료로 소멸, 삭제 잡·상태머신 제거</li></ul></td></tr>
+                <tr><th>트레이드오프</th><td><ul><li>키 수 증가로 메모리 사용량 증가</li></ul></td></tr>
+              </table>
+            </div>
+            <div class="cv-item">
+              <h3>2. 적재 단위와 읽기 단위 분리</h3>
+              <table class="sys-spec">
+                <tr><th>문제</th><td><ul><li>소스 하나가 피처 하나, 한 테이블에서 함께 나오는 피처들을 묶어 처리할 단위 부재</li><li>순서가 맞아야 하는 시퀀스 피처 여러 열을 어긋남 없이 읽어야 하는 요구</li></ul></td></tr>
+                <tr><th>기존 방식</th><td><ul><li>여러 열을 피처 하나의 값으로 뭉쳐 적재, 읽는 쪽이 분해</li><li>같은 테이블을 피처 수만큼 반복 적재</li></ul></td></tr>
+                <tr><th>해결</th><td><ul><li>피처 뷰(함께 적재되는 피처 묶음)를 적재 단위로 도입, 테이블을 한 번 읽어 피처 여럿 적재</li><li>읽기 단위는 피처, 뷰를 나누거나 합쳐도 키와 읽는 쪽 불변</li></ul></td></tr>
+                <tr><th>트레이드오프</th><td><ul><li>피처가 여럿인 뷰는 행당 쓰기가 피처 수만큼 발생</li></ul></td></tr>
+              </table>
+            </div>
+            <div class="cv-item">
+              <h3>3. 데이터 버전</h3>
+              <table class="sys-spec">
+                <tr><th>문제</th><td><ul><li>임베딩은 버전이 다른 벡터를 섞어 쓸 수 없고, 모델은 학습 때 본 버전을 계속 조회 필요</li><li>서비스 중인 임베딩 버전 수십 개</li></ul></td></tr>
+                <tr><th>기존 방식</th><td><ul><li>버전을 피처 이름에 넣고 버전마다 소스를 새로 등록, 읽는 쪽이 새 이름을 따라 이동</li><li>적재 도중의 값이 그대로 서빙</li></ul></td></tr>
+                <tr><th>해결</th><td><ul><li>뷰가 버전을 보유, 버전마다 다른 키로 저장</li><li>적재가 끝난 버전만 서빙, 버전을 적지 않으면 최근 버전 조회</li></ul></td></tr>
+                <tr><th>트레이드오프</th><td><ul><li>버전마다 첫 적재가 전량, 버전 수만큼 저장 공간 사용</li></ul></td></tr>
+              </table>
+            </div>
+            <div class="cv-item">
+              <h3>4. 메타를 읽는 서빙</h3>
+              <table class="sys-spec">
+                <tr><th>문제</th><td><ul><li>피처 서버가 메타와 연동되지 않아 엔티티 키로 해시를 통째 조회</li><li>누가 어떤 피처를 읽는지 기록 없음</li></ul></td></tr>
+                <tr><th>기존 방식</th><td><ul><li>호출 측이 핫·콜드 스토리지를 직접 골라 호출, 저장소를 옮기면 호출 측 재배포</li></ul></td></tr>
+                <tr><th>해결</th><td><ul><li>피처 서버가 메타를 읽어 요청한 피처의 키만 조회</li><li>피처 서비스(모델이 읽을 피처 목록을 이름 붙여 등록한 것) 도입, 호출 측은 서비스 이름만 전달</li></ul></td></tr>
+                <tr><th>트레이드오프</th><td><ul><li>메타 변경이 캐시 주기만큼 늦게 반영</li></ul></td></tr>
+              </table>
+            </div>
+            </div>
+            <!-- #sub-v2 -->
+          </div>
+        </div>
+      </div>
+      <!-- #panel-cases -->
+      <div class="tab-panel" id="panel-agent" role="tabpanel">
+        <div class="content cv-section">
+          <div class="col-md-2">
+            <h2>Agent Usage</h2>
+          </div>
+          <div class="col-md-10 sys-detail">
+            <div class="cv-item">
+              <h3>1. 동료와 공유하는 에이전트 환경 구축</h3>
+              <table class="sys-spec">
+                <tr><th>문제</th><td><ul><li>사람마다, 레포마다 에이전트에게 주는 규칙이 달라 같은 작업의 결과가 달라짐</li><li>운영 노하우가 개인 세션에만 남아 동료에게 전달되지 않음</li></ul></td></tr>
+                <tr><th>활용 방식</th><td><ul><li>개발 플로우·검증 절차를 레포 안의 스킬로 커밋, 누가 작업해도 에이전트가 같은 규칙에서 시작</li><li>사내 도구 진입점과 시스템 운영 지식을 스킬로 정리, 인수인계·대직 때 문서 대신 스킬로 전달</li><li>팀 플러그인 저장소로 배포해 동료가 설치만으로 같은 환경 사용</li></ul></td></tr>
+                <tr><th>검증 방법</th><td><ul><li>직접 만들지 않은 시스템의 인수와 대직을 스킬만으로 수행할 수 있는지로 확인</li></ul></td></tr>
+                <tr><th>결과</th><td><ul><li>개인의 노하우가 팀이 함께 쓰는 에이전트 지식으로 축적</li><li>새 세션·새 담당자도 같은 규칙과 진입점에서 시작</li></ul></td></tr>
+              </table>
+            </div>
+            <div class="cv-item">
+              <h3>2. 사람은 판단만 하는 개발 플로우 정립</h3>
+              <table class="sys-spec">
+                <tr><th>문제</th><td><ul><li>구현은 에이전트가 빠르게 하지만 검증·배포가 사람 손에 남아 병목</li><li>에이전트의 완료 보고를 그대로 믿기 어려움</li></ul></td></tr>
+                <tr><th>활용 방식</th><td><ul><li>구현부터 스테이징 배포·실측까지를 하나의 플로우 스킬로 정의</li><li>실패 비용이 낮은 순서로 검증, API 명세에서 테스트 매트릭스를 생성해 실행</li><li>푸시 전 서브에이전트 리뷰, 배포 후에는 별도 서브에이전트가 근거를 독립적으로 다시 수집</li></ul></td></tr>
+                <tr><th>검증 방법</th><td><ul><li>플로우 도입 전후의 완료 작업 수 비교</li></ul></td></tr>
+                <tr><th>결과</th><td><ul><li>사람의 일이 스펙 정의와 판단 지점으로 이동, 설계자·PM 역할에 집중</li></ul></td></tr>
+              </table>
+            </div>
+            <div class="cv-item">
+              <h3>3. 에이전트가 쓰는 피처 스토어 인터페이스 구축</h3>
+              <table class="sys-spec">
+                <tr><th>문제</th><td><ul><li>플랫폼을 쓰는 동료에게 문서로 남긴 사용법을 매번 다시 설명</li><li>문서가 코드와 어긋나, 어긋난 곳을 찾아 바로잡는 일 반복</li></ul></td></tr>
+                <tr><th>활용 방식</th><td><ul><li>컨트롤 플레인을 MCP 서버로 개발, API 명세의 동작 하나를 도구 하나로 제공</li><li>코드를 고칠 때 MCP 도구와 그 사용법을 함께 수정, 설명이 코드와 같이 갱신</li><li>팀 플러그인으로 배포해 설치와 로그인만으로 연결</li></ul></td></tr>
+                <tr><th>검증 방법</th><td><ul><li>동료의 실제 요청을 MCP로 처리하도록 안내, 다시 설명하지 않고 에이전트만으로 해결되는지로 확인</li></ul></td></tr>
+                <tr><th>결과</th><td><ul><li>동료가 문서를 찾는 대신 에이전트에게 말로 요청해 피처 등록·조회</li><li>개발·운영에서도 에이전트가 메타와 실행 상태를 직접 조회, 원인 파악과 검증에 활용</li></ul></td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- #panel-agent -->
     </div>
     <!-- #contnet -->
     <div id="footer">
@@ -489,6 +766,40 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
 <script type="text/javascript" src="js/vendor.js"></script>
 <script type="text/javascript" src="js/script.js"></script>
 -->
+  <script type="text/javascript">
+    (function () {
+      var tabs = document.querySelectorAll('#tabs a');
+      function show(name) {
+        if (!document.getElementById('panel-' + name)) name = 'resume';
+        for (var i = 0; i < tabs.length; i++) {
+          var on = tabs[i].getAttribute('data-tab') === name;
+          tabs[i].className = on ? 'active' : '';
+          tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById('panel-' + tabs[i].getAttribute('data-tab')).className =
+            'tab-panel' + (on ? ' active' : '');
+        }
+      }
+      var subs = document.querySelectorAll('.subtabs a');
+      function showSub(name) {
+        if (!document.getElementById('sub-' + name)) name = 'v1';
+        for (var i = 0; i < subs.length; i++) {
+          var on = subs[i].getAttribute('data-sub') === name;
+          subs[i].className = on ? 'active' : '';
+          subs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById('sub-' + subs[i].getAttribute('data-sub')).className =
+            'sub-panel' + (on ? ' active' : '');
+        }
+      }
+      // 해시: #resume, #cases, #cases/v2
+      function fromHash() {
+        var parts = location.hash.replace('#', '').split('/');
+        show(parts[0] || 'resume');
+        if (parts[0] === 'cases') showSub(parts[1] || 'v1');
+      }
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
 </body>
 
 </html>
