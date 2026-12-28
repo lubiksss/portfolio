@@ -266,7 +266,7 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
                   <tr>
                     <td>스트림 러너</td>
                     <td>Kafka 이벤트의 윈도우 어그리게이션으로 실시간 피처 생성</td>
-                    <td>Kafka ~100k/s, 500MB/s, 기존 집계 상태</td>
+                    <td>Kafka ~10k/s, 기존 집계 상태</td>
                     <td>Kotlin</td>
                     <td>JSONPath 파싱, 네이티브 윈도우 어그리게이션, 키 샤딩</td>
                     <td>Redis Cluster, Kafka</td>
@@ -404,16 +404,16 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
           <div class="cv-item">
             <h3>자동입찰 집계 파이프라인</h3>
             <ul>
-              <li>자동입찰 광고의 노출·클릭·액션·전환·요청 이벤트를 실시간 집계해 학습 데이터로 제공</li>
-              <li>JSONPath 인풋 스펙과 디멘션·메트릭 정의를 컨피그로 선언, 동일 잡 이미지를 컨피그로 인스턴스화해 7종 파이프라인 운영 (형태는 2종)</li>
-              <li>파이프라인별 필터·매퍼·집계 전략을 strategy 패턴으로 분리, 헥사고날 구조로 Flink 의존을 도메인에서 격리</li>
+              <li>자동입찰 광고의 노출·클릭·액션·전환·요청 이벤트를 실시간 집계해 입찰 조정용 피드백 데이터로 제공</li>
+              <li>JSONPath 인풋 스펙과 디멘션·메트릭을 컨피그로 선언, 동일 이미지를 이벤트별 파이프라인으로 배포</li>
+              <li>파이프라인별 필터·매퍼·집계 전략을 strategy 패턴으로 분리, 헥사고날 구조로 집계 로직에서 외부 시스템 의존을 분리</li>
             </ul>
             <table class="sys-spec">
               <tr><th>목적</th><td>자동입찰 광고 이벤트의 실시간 집계 지표 산출 및 적재</td></tr>
               <tr><th>기술스택</th><td>Kotlin, Flink, Kafka, Druid</td></tr>
               <tr><th>인풋</th><td>Kafka 스트림 (최대 ~100k/s, 500MB/s)</td></tr>
               <tr><th>아웃풋</th><td>Kafka 스트림, Druid</td></tr>
-              <tr><th>특이사항</th><td>컨피그 기반 파이프라인 선언, 5~30초 윈도우 어그리게이션, RocksDB 증분 체크포인트, 세이브포인트 무중단 업그레이드</td></tr>
+              <tr><th>특이사항</th><td>컨피그 기반 파이프라인 선언, 5~30초 윈도우 어그리게이션, RocksDB 증분 체크포인트, 세이브포인트로 상태를 이어받는 배포</td></tr>
             </table>
             <div class="table-scroll">
               <table class="sys-mod">
