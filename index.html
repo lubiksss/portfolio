@@ -349,7 +349,8 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
             <h3>지표 파이프라인</h3>
             <ul>
               <li>모델 아웃풋과 원천 데이터를 실시간 ETL해 Kafka로 발행, Druid를 거쳐 BI 도구로 노출</li>
-              <li>처리량에 따라 Go 네이티브 어그리게이션과 Spark 어그리게이션 분리 적용</li>
+              <li>노출·클릭·전환 지표는 익스트랙터와 컴팩터 사이 Kafka 토픽으로 디멘션별 재분배 후 집계</li>
+              <li>입찰 지표는 스트림 조인·통합 집계가 필요해 Spark로 구성, 셔플을 활용해 재분배용 토픽 없이 집계</li>
             </ul>
             <table class="sys-spec">
               <tr><th>목적</th><td>모델 아웃풋 데이터 실시간 처리, BI 도구로 모델러에게 제공</td></tr>
@@ -368,26 +369,34 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
                 <tbody>
                   <tr>
                     <td>익스트랙터</td>
-                    <td>노출·클릭·전환·입찰·낙찰 이벤트를 지표 스키마로 변환</td>
+                    <td>노출·클릭·전환 이벤트를 지표 스키마로 변환</td>
                     <td>Kafka ~100k/s, 500MB/s</td>
-                    <td>Go, Scala, Spark</td>
+                    <td>Go</td>
                     <td>파싱, 도메인 로직, 디멘션, 메트릭</td>
                     <td>Kafka</td>
                   </tr>
                   <tr>
                     <td>컴팩터</td>
-                    <td>디멘션 단위 사전 집계, 입찰·낙찰 스트림 통합 집계</td>
-                    <td>Kafka ~100k/s, 500MB/s × 2</td>
-                    <td>Go, Scala, Spark</td>
-                    <td>네이티브 어그리게이션, Spark 어그리게이션</td>
+                    <td>노출·클릭·전환 지표를 디멘션 단위로 사전 집계</td>
+                    <td>Kafka ~100k/s, 500MB/s</td>
+                    <td>Go</td>
+                    <td>네이티브 어그리게이션</td>
                     <td>Kafka</td>
                   </tr>
                   <tr>
-                    <td>조이너</td>
-                    <td>입찰 로그에 판정 로그를 키 기준으로 결합</td>
+                    <td>입찰 조이너</td>
+                    <td>입찰 로그에 어뷰징 판정 로그를 요청 ID 기준으로 결합</td>
                     <td>Kafka ~100k/s, 500MB/s + ~1k/s, 5MB/s</td>
                     <td>Scala, Spark</td>
                     <td>Spark left-outer join</td>
+                    <td>Kafka</td>
+                  </tr>
+                  <tr>
+                    <td>입찰 어그리게이터</td>
+                    <td>입찰·노출 스트림을 합쳐 디멘션 단위로 집계</td>
+                    <td>Kafka ~100k/s, 500MB/s × 2</td>
+                    <td>Scala, Spark</td>
+                    <td>파싱, 디멘션, 메트릭, 유니온, 윈도우 어그리게이션</td>
                     <td>Kafka</td>
                   </tr>
                   <tr>
