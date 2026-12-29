@@ -577,8 +577,8 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
               <table class="sys-spec">
                 <tr><th>문제</th><td><ul><li>배치 러너가 피처 변경분을 Kafka로 발행, 피처 전부를 제한 없이 발행하면 유입 1M/s 이상</li><li>토픽당 처리량 상한 200k/s</li></ul></td></tr>
                 <tr><th>기존 방식</th><td><ul><li>Spark의 DataFrame 레벨 Kafka 커넥터로 발행</li><li>커넥터에 속도 제어 옵션이 없어 익스큐터 전체가 최대 속도로 발행</li></ul></td></tr>
-                <tr><th>해결</th><td><ul><li>RDD 레벨 API로 내려가 프로듀서를 직접 다루며 초당 발행량 제한</li><li>동시 적재 피처 수 n에 상한을 나눠 배분(피처당 200k/n/s), 12개 동시 적재로 운영</li></ul></td></tr>
-                <tr><th>트레이드오프</th><td><ul><li>n이 크면 피처 하나의 적재 지연, 작으면 대기 잡 증가</li><li>커넥터 대비 코드 복잡도 상승</li></ul></td></tr>
+                <tr><th>해결</th><td><ul><li>RDD 레벨 API로 내려가 프로듀서를 직접 다루며 초당 발행량 제한</li><li>피처당 발행량을 20k/s로 설정, 시간 단위 피처 5천만 row 기준 약 42분으로 다음 갱신 전에 적재 완료</li><li>동시 적재 수는 토픽 상한에서 산정(200k ÷ 20k = 10개), 초과 요청은 대기</li></ul></td></tr>
+                <tr><th>트레이드오프</th><td><ul><li>피처당 발행량을 높이면 적재는 빨라지나 동시 적재 수가 줄어 대기 잡 증가</li><li>커넥터 대비 코드 복잡도 상승</li></ul></td></tr>
               </table>
             </div>
             <div class="cv-item">
