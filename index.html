@@ -640,8 +640,8 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
                     </tr>
                     <tr>
                       <td>서빙</td>
-                      <td>메타 미연동, 엔티티 키로 해시 통째 조회</td>
-                      <td>메타 캐시, 요청한 피처의 키만 조회</td>
+                      <td>메타 미연동, 호출 측이 피처와 스토리지를 직접 지정</td>
+                      <td>메타 캐시, 피처 서비스 이름으로 조회</td>
                     </tr>
                     <tr>
                       <td>상태 관리</td>
@@ -685,9 +685,9 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
             <div class="cv-item">
               <h3>4. 메타를 읽는 서빙</h3>
               <table class="sys-spec">
-                <tr><th>문제</th><td><ul><li>피처 서버가 메타와 연동되지 않아 엔티티 키로 해시를 통째 조회</li><li>누가 어떤 피처를 읽는지 기록 없음</li></ul></td></tr>
+                <tr><th>문제</th><td><ul><li>피처 서버가 메타와 연동되지 않아, 피처가 어느 스토리지에 있는지 호출 측이 알아야 하는 구조</li><li>누가 어떤 피처를 읽는지 기록 없음</li></ul></td></tr>
                 <tr><th>기존 방식</th><td><ul><li>호출 측이 핫·콜드 스토리지를 직접 골라 호출, 저장소를 옮기면 호출 측 재배포</li></ul></td></tr>
-                <tr><th>해결</th><td><ul><li>피처 서버가 메타를 읽어 요청한 피처의 키만 조회</li><li>피처 서비스(모델이 읽을 피처 목록을 이름 붙여 등록한 것) 도입, 호출 측은 서비스 이름만 전달</li></ul></td></tr>
+                <tr><th>해결</th><td><ul><li>피처 서비스(모델이 읽을 피처 목록을 이름 붙여 등록한 것) 도입, 호출 측은 서비스 이름과 엔티티 값만 전달</li><li>피처 서버가 메타를 읽어 피처의 버전과 스토리지를 결정</li></ul></td></tr>
                 <tr><th>트레이드오프</th><td><ul><li>메타 변경이 캐시 주기만큼 늦게 반영</li></ul></td></tr>
               </table>
             </div>
