@@ -199,9 +199,8 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
             </h4>
             <!-- <br /> -->
             <ul>
-              <li>웹 데이터 수집 파이프라인 구축 의뢰 38건 수행, 만족도 100%, 리뷰 31건 평점 5.0(<a class="ext" href="https://kmong.com/@lubiksss1" target="_blank" rel="noopener noreferrer">플랫폼 프로필</a>)</li>
-              <li>수집 런타임·관리 UI·CLI·배포를 템플릿화하고 의뢰별로 파생시켜 구축 기간 단축</li>
-              <li>대상별 수집 난이도(로그인, 동적 렌더링, 페이지네이션, 레이트 리밋)에 맞춘 수집 전략 구현</li>
+              <li>웹 데이터 수집 프로그램 의뢰 38건 납품, 만족도 100%, 리뷰 31건 평점 5.0(<a class="ext" href="https://kmong.com/@lubiksss1" target="_blank" rel="noopener noreferrer">플랫폼 프로필</a>)</li>
+              <li>요구사항 협의부터 납품 후 수정까지 의뢰인과 직접 소통, 재의뢰로 이어짐</li>
             </ul>
           </div>
           <div class="cv-item">
@@ -447,64 +446,6 @@ body{overflow:visible!important;}#loading{display:none !important;}</style>
                     <td>Kotlin, Flink</td>
                     <td>파싱, flatten, 메모리 부분 어그리게이션, 윈도우 어그리게이션</td>
                     <td>Kafka, Druid</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="cv-item">
-            <h3>웹 데이터 수집 파이프라인</h3>
-            <ul>
-              <li>의뢰마다 대상과 요구가 다른 웹 데이터 수집 파이프라인 38건 구축·납품, 만족도 100% (리뷰 31건 평점 5.0)</li>
-              <li>수집 런타임·관리 UI·CLI·배포 자동화를 템플릿으로 분리, 의뢰별 파생으로 반복 작업 제거</li>
-              <li>브라우저 자동화·데스크톱 실행·서버 스케줄 실행 세 가지 배포 형태를 대상 환경에 맞춰 선택</li>
-            </ul>
-            <table class="sys-spec">
-              <tr><th>목적</th><td>의뢰별 웹 데이터 수집 파이프라인 구축 및 납품</td></tr>
-              <tr><th>기술스택</th><td>TypeScript, Go, Next.js, Playwright, Puppeteer, Electron, Jest, GitHub Actions</td></tr>
-              <tr><th>인풋</th><td>대상 웹사이트 (부동산·커머스·경매·광고·소셜 등)</td></tr>
-              <tr><th>아웃풋</th><td>정형 데이터(XLSX·DB), 관리 UI, 알림</td></tr>
-              <tr><th>특이사항</th><td>템플릿 기반 파생 구축, 의뢰 38건 / 만족도 100% / 평점 5.0</td></tr>
-            </table>
-            <div class="table-scroll">
-              <table class="sys-mod">
-                <thead>
-                  <tr>
-                    <th>모듈</th><th>목적</th><th>인풋</th><th>언어·프레임워크</th><th>ETL</th><th>아웃풋</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>수집 템플릿</td>
-                    <td>공통 수집 런타임·관리 UI·테스트 골격</td>
-                    <td>대상 웹사이트</td>
-                    <td>TypeScript, Next.js, Playwright</td>
-                    <td>브라우저 자동화, 파싱, 정제</td>
-                    <td>정형 데이터, 관리 UI</td>
-                  </tr>
-                  <tr>
-                    <td>CLI 템플릿</td>
-                    <td>스케줄 실행형 수집기 골격</td>
-                    <td>대상 웹사이트</td>
-                    <td>TypeScript, GitHub Actions</td>
-                    <td>파싱, 정제, 스케줄 실행</td>
-                    <td>정형 데이터</td>
-                  </tr>
-                  <tr>
-                    <td>병렬 수집 템플릿</td>
-                    <td>고동시성 수집기 골격</td>
-                    <td>대상 웹사이트</td>
-                    <td>Go</td>
-                    <td>goroutine 병렬 수집, 정제</td>
-                    <td>정형 데이터</td>
-                  </tr>
-                  <tr>
-                    <td>의뢰별 파생 파이프라인</td>
-                    <td>대상별 수집·정제·적재 구현 및 납품</td>
-                    <td>대상 웹사이트</td>
-                    <td>TypeScript, Next.js</td>
-                    <td>대상별 수집 전략, 도메인 로직</td>
-                    <td>정형 데이터, 알림</td>
                   </tr>
                 </tbody>
               </table>
